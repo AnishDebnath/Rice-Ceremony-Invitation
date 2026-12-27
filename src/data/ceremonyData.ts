@@ -6,52 +6,23 @@ export interface CeremonyDetailRow {
   value: string;
 }
 
-export interface BlessingEntry {
-  id: string;
-  name: string;
-  relation: string;
-  message: string;
-  dateLabel: string;
-  isUserSubmitted?: boolean;
-}
-
-export interface RsvpRecord {
-  name: string;
-  contact: string;
-  attending: 'yes' | 'wishes';
-  guests: number;
-  mealPreference: 'traditional' | 'vegetarian';
-  note: string;
-  submittedAt: string;
-}
-
-import heroBgImage from '../assets/background-images/hero.png';
-import ornateParchmentBg from '../assets/background-images/date.png';
-import familyMessageBgImage from '../assets/background-images/invitation.png';
-import eventsBgImage from '../assets/background-images/event-details.png';
-import venueBgImage from '../assets/background-images/venue.png';
-import footerBgImage from '../assets/background-images/footer.png';
+import heroBgImage from '../assets/background-images/hero.webp';
+import ornateParchmentBg from '../assets/background-images/date.webp';
+import familyMessageBgImage from '../assets/background-images/invitation.webp';
+import eventsBgImage from '../assets/background-images/event-details.webp';
+import venueBgImage from '../assets/background-images/venue.webp';
+import footerBgImage from '../assets/background-images/footer.webp';
 
 export const HERO_BG_IMAGE_PATH = heroBgImage;
-
 export const ORNATE_PARCHMENT_BG_PATH = ornateParchmentBg;
-
 export const GALLERY_BG_IMAGE_PATH = '';
-
-export const FAMILY_MESSAGE_BG_PATH = familyMessageBgImage;
 export const FAMILY_MESSAGE_BG_IMAGE_PATH = familyMessageBgImage;
-
 export const EVENTS_BG_IMAGE_PATH = eventsBgImage;
-
 export const VENUE_BG_IMAGE_PATH = venueBgImage;
-
 export const FOOTER_BG_IMAGE_PATH = footerBgImage;
 
 // Thursday, 11th February 2027 (27th Magh 1433) — Noon
 export const CEREMONY_DATE_ISO = '2027-02-11T12:00:00+05:30';
-
-export const VENUE_ADDRESS =
-  'শিবম ম্যারেজ হল, রবীন্দ্র নগর, দুর্গাপুর–১২ (Shibam Marriage Hall, Rabindra Nagar, Durgapur – 12)';
 
 export const GOOGLE_MAPS_URL =
   'https://www.google.com/maps/search/?api=1&query=Shibam+Marriage+Hall+Rabindra+Nagar+Durgapur+12+West+Bengal';

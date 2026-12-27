@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { GALLERY_BG_IMAGE_PATH, CEREMONY_COPY } from '../data/ceremonyData';
-import { GoldenBrushFlourish } from './CardOrnaments';
+import { GoldenBrushFlourish } from './Ornaments';
 import { Reveal } from './Reveal';
 import gallerySlideOne from '../assets/couple-images/couple_wedding_portrait_1797027833187.jpg';
 import gallerySlideTwo from '../assets/couple-images/couple_gaye_holud_1797027832708.jpg';
@@ -16,30 +16,18 @@ const SLIDE_IMAGES = [
   gallerySlideFour,
 ];
 
-const swipeVariants = {
-  enter: (dir: number) => ({ x: dir * 60, opacity: 0, scale: 0.95 }),
-  center: { x: 0, opacity: 1, scale: 1 },
-  exit: (dir: number) => ({ x: dir * -60, opacity: 0, scale: 0.95 }),
-};
-
-export const GallerySection: React.FC = () => {
+export const Gallery: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
   const [bgError, setBgError] = useState(false);
   const touchStartX = useRef<number | null>(null);
   const copy = CEREMONY_COPY.gallery;
   const slides = copy.slides;
   const total = slides.length;
 
-  const prevIndex = (activeIndex - 1 + total) % total;
-  const nextIndex = (activeIndex + 1) % total;
-
   const handlePrev = () => {
-    setDirection(-1);
     setActiveIndex((prev) => (prev - 1 + total) % total);
   };
   const handleNext = () => {
-    setDirection(1);
     setActiveIndex((prev) => (prev + 1) % total);
   };
 
@@ -73,6 +61,7 @@ export const GallerySection: React.FC = () => {
           src={imageSrc}
           alt={`${slide.title} — ${slide.subtitle}`}
           loading="lazy"
+          decoding="async"
           className={`w-full h-full object-cover object-top transition-transform duration-500 ${isCenter ? 'scale-[1.01]' : 'scale-100 brightness-[0.94]'
             }`}
         />
@@ -191,10 +180,7 @@ export const GallerySection: React.FC = () => {
                   role="tab"
                   aria-selected={idx === activeIndex}
                   aria-label={slide.title}
-                  onClick={() => {
-                    setDirection(idx > activeIndex ? 1 : -1);
-                    setActiveIndex(idx);
-                  }}
+                  onClick={() => setActiveIndex(idx)}
                   className={`h-[clamp(6px,1.6cqw,8px)] rounded-full transition-all cursor-pointer ${idx === activeIndex
                       ? 'w-[clamp(18px,5.2cqw,24px)] bg-[#8B1313]'
                       : 'w-[clamp(6px,1.6cqw,8px)] bg-[#8B1313]/30 hover:bg-[#8B1313]/55'

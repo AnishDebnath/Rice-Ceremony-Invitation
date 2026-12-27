@@ -5,7 +5,7 @@ import tphLogo from '../assets/tph-logo.png';
 import { HERO_BG_IMAGE_PATH, CEREMONY_COPY } from '../data/ceremonyData';
 import { Reveal } from './Reveal';
 
-export const HeroSection: React.FC = () => {
+export const Hero: React.FC = () => {
   const [heroImgError, setHeroImgError] = useState(false);
   const copy = CEREMONY_COPY.hero;
   const contact = CEREMONY_COPY.footer;
@@ -21,6 +21,8 @@ export const HeroSection: React.FC = () => {
           <img
             src={HERO_BG_IMAGE_PATH}
             alt="Bengali rice ceremony invitation background featuring marigold garlands, banana leaves, brass lamps, lotus, and parents feeding first rice to baby"
+            fetchPriority="high"
+            decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setHeroImgError(true)}
             className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-bottom z-0"
@@ -45,6 +47,7 @@ export const HeroSection: React.FC = () => {
               <img
                 src={tphLogo}
                 alt="The Photographer House"
+                decoding="async"
                 className="h-[clamp(13px,3.3cqw,17px)] w-auto object-contain shrink-0"
               />
               <span aria-hidden="true" className="h-2.5 w-[1px] bg-[#8E1A22]/35" />

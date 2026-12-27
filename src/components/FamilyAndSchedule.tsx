@@ -8,7 +8,7 @@ import {
   SCHEDULE_DETAILS,
 } from '../data/ceremonyData';
 
-export const EventsSection: React.FC = () => {
+export const FamilyAndSchedule: React.FC = () => {
   const [selectedTab, setSelectedTab] = useState<CeremonyTabId>('family');
   const [bgError, setBgError] = useState(false);
   const copy = CEREMONY_COPY;

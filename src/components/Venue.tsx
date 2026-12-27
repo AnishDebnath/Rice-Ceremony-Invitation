@@ -6,10 +6,10 @@ import {
   VENUE_BG_IMAGE_PATH,
   CEREMONY_COPY,
 } from '../data/ceremonyData';
-import { VenueMapIllustration } from './CardOrnaments';
+import { VenueMapIllustration } from './Ornaments';
 import venueEntranceImg from '../assets/background-images/bengali_venue_entrance_1797084070388.jpg';
 
-export const VenueSection: React.FC = () => {
+export const Venue: React.FC = () => {
   const [imgError, setImgError] = useState(false);
   const [bgError, setBgError] = useState(false);
   const copy = CEREMONY_COPY.venue;

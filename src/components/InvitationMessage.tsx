@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { FAMILY_MESSAGE_BG_IMAGE_PATH, CEREMONY_COPY } from '../data/ceremonyData';
-import { GoldenBrushFlourish, LeafFlourish, LotusDivider } from './CardOrnaments';
+import { GoldenBrushFlourish, LeafFlourish, LotusDivider } from './Ornaments';
 import { Reveal } from './Reveal';
 
-export const FamilyMessageSection: React.FC = () => {
+export const InvitationMessage: React.FC = () => {
   const [bgError, setBgError] = useState(false);
   const copy = CEREMONY_COPY.familyMessage;
 

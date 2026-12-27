@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { ChevronUp } from 'lucide-react';
 import { FOOTER_BG_IMAGE_PATH, CEREMONY_COPY } from '../data/ceremonyData';
-import { Watermark } from './watermark';
+import { Watermark } from './Watermark';
 import { Reveal } from './Reveal';
 
-export const FooterSection: React.FC = () => {
+export const Footer: React.FC = () => {
   const [bgError, setBgError] = useState(false);
   const copy = CEREMONY_COPY.footer;
   const heroCopy = CEREMONY_COPY.hero;

@@ -1,13 +1,13 @@
 import React, { useEffect } from 'react';
 import { MotionConfig } from 'framer-motion';
 import Lenis from 'lenis';
-import { HeroSection } from './components/HeroSection';
-import { SaveTheDateSection } from './components/SaveTheDateSection';
-// import { GallerySection } from './components/GallerySection';
-import { FamilyMessageSection } from './components/FamilyMessageSection';
-import { EventsSection } from './components/EventsSection';
-import { VenueSection } from './components/VenueSection';
-import { FooterSection } from './components/FooterSection';
+import { Hero } from './components/Hero';
+import { SaveTheDate } from './components/SaveTheDate';
+// import { Gallery } from './components/Gallery';
+import { InvitationMessage } from './components/InvitationMessage';
+import { FamilyAndSchedule } from './components/FamilyAndSchedule';
+import { Venue } from './components/Venue';
+import { Footer } from './components/Footer';
 import { Reveal } from './components/Reveal';
 
 export default function App() {
@@ -61,28 +61,28 @@ export default function App() {
       {/* Centered Mobile-Priority Portrait Column sized to fit 9:16 cards cleanly edge-to-edge height-wise (overflow-x-clip preserves position: sticky) */}
       <div className="relative w-full max-w-[min(450px,56.25dvh)] min-h-[100dvh] parchment-canvas text-[#3B2114] flex flex-col sm:border-x sm:border-[#F0B543]/55 sm:shadow-[0_0_80px_rgba(32,12,4,0.68)] overflow-x-clip">
         <main className="relative flex-1">
-          {/* PART 1: STICKY FULL EDGE-TO-EDGE HEIGHT & WIDTH HERO SECTION */}
-          <HeroSection />
+          {/* PART 1: STICKY FULL EDGE-TO-EDGE HEIGHT & WIDTH HERO */}
+          <Hero />
 
-          {/* SLIDING OVERLAY SHEET: Scrolls up smoothly OVER the pinned full-screen hero section */}
+          {/* SLIDING OVERLAY SHEET: Scrolls up smoothly OVER the pinned full-screen hero */}
           <div className="relative z-20 parchment-canvas rounded-t-2xl overflow-hidden border-t border-[#D98D1E]/70 will-change-transform">
-            {/* PART 2: SAVE THE DATE — 9:16 ORNATE PARCHMENT CALENDAR & COUNTDOWN */}
-            <Reveal><SaveTheDateSection /></Reveal>
+            {/* PART 2: SAVE THE DATE — CALENDAR & COUNTDOWN */}
+            <Reveal><SaveTheDate /></Reveal>
 
-            {/* PART 3: GLIMPSES OF TOGETHERNESS — 3-CARD PEEKING CAROUSEL (commented off) */}
-            {/* <Reveal><GallerySection /></Reveal> */}
+            {/* PART 3: GALLERY CAROUSEL (commented off) */}
+            {/* <Reveal><Gallery /></Reveal> */}
 
-            {/* PART 4: FAMILY INVITATION MESSAGE & DRESS CODE */}
-            <Reveal><FamilyMessageSection /></Reveal>
+            {/* PART 4: INVITATION MESSAGE */}
+            <Reveal><InvitationMessage /></Reveal>
 
-            {/* PART 5: ORDER OF EVENTS — 3-DAY DAY-WISE CEREMONIAL SCHEDULE */}
-            <Reveal><EventsSection /></Reveal>
+            {/* PART 5: FAMILY & EVENT SCHEDULE */}
+            <Reveal><FamilyAndSchedule /></Reveal>
 
-            {/* PART 6: THE VENUE, LOCATION CARD & FAMILY CONTACT NUMBERS */}
-            <Reveal><VenueSection /></Reveal>
+            {/* PART 6: VENUE & CONTACT */}
+            <Reveal><Venue /></Reveal>
 
-            {/* PART 7: CLOSING ARTWORK, SIGNATURE & BACK TO TOP FOOTER */}
-            <Reveal><FooterSection /></Reveal>
+            {/* PART 7: FOOTER */}
+            <Reveal><Footer /></Reveal>
           </div>
         </main>
       </div>

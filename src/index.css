@@ -55,7 +55,7 @@
     radial-gradient(circle at 50% 25%, rgba(255, 253, 248, 0.9) 0%, rgba(252, 244, 227, 0.45) 75%, rgba(244, 229, 200, 0.5) 100%);
 }
 
-/* Delicate gold & vermilion double frame for Rice Ceremony cards */
+/* Delicate gold & vermilion double frame for fallback sheets */
 .ceremonial-dotted-frame {
   border: 1.5px solid rgba(201, 134, 34, 0.72);
   position: relative;
@@ -68,43 +68,4 @@
   border: 1px dashed rgba(181, 43, 30, 0.35);
   pointer-events: none;
   border-radius: inherit;
-}
-
-@keyframes gentleSway {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  50% {
-    transform: rotate(1.4deg);
-  }
-}
-
-@keyframes flameFlicker {
-  0%,
-  100% {
-    transform: scaleY(1) scaleX(1);
-    opacity: 0.94;
-  }
-  50% {
-    transform: scaleY(1.07) scaleX(0.95);
-    opacity: 1;
-  }
-}
-
-.animate-sway {
-  animation: gentleSway 7s ease-in-out infinite;
-  transform-origin: top left;
-}
-
-.animate-flame {
-  animation: flameFlicker 2.8s ease-in-out infinite;
-  transform-origin: center bottom;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-sway,
-  .animate-flame {
-    animation: none;
-  }
 }

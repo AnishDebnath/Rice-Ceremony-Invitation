@@ -50,7 +50,7 @@ const FEB_2027_CELLS: Array<number | null> = [
 ];
 const MAIN_CEREMONY_DAY = 11;
 
-export const SaveTheDateSection: React.FC = () => {
+export const SaveTheDate: React.FC = () => {
   const [countdown, setCountdown] = useState<CountdownTimerState>(() => computeCountdown());
   const [bgError, setBgError] = useState(false);
   const copy = CEREMONY_COPY.saveTheDate;
