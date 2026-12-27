@@ -9,12 +9,6 @@ import {
   FAMILY_MEMBERS,
   SCHEDULE_DETAILS,
 } from '../data/ceremonyData';
-import {
-  CornerAlpona,
-  GoldenBrushFlourish,
-  LeafFlourish,
-  ScallopedActionButton,
-} from './CardOrnaments';
 
 export const EventsSection: React.FC = () => {
   const [selectedTab, setSelectedTab] = useState<CeremonyTabId>('family');
@@ -28,7 +22,7 @@ export const EventsSection: React.FC = () => {
   return (
     <section
       id="events"
-      className="relative aspect-[9/16] w-full overflow-hidden bg-[#FFF8EB] border-b border-[#D98D1E]/30"
+      className="relative aspect-[9/16] w-full overflow-hidden bg-[#FFF8EB] border-b border-[#D98D1E]/25"
     >
       {/* Full-bleed 9:16 Rice Ceremony Schedule Background */}
       {!bgError ? (
@@ -36,7 +30,9 @@ export const EventsSection: React.FC = () => {
           src={EVENTS_BG_IMAGE_PATH}
           alt=""
           aria-hidden="true"
-          loading="lazy" decoding="async" referrerPolicy="no-referrer"
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
           onError={() => setBgError(true)}
           className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover z-0"
         />
@@ -47,29 +43,28 @@ export const EventsSection: React.FC = () => {
         />
       )}
 
-      {/* Width-wise locked (px-[14cqw]); vertically balanced across the open ivory space */}
+      {/* Design language & sizing matched directly to SaveTheDateSection */}
       <div className="relative z-10 h-full w-full [container-type:size]">
-        <div className="h-full w-full flex flex-col items-center justify-evenly px-[11cqw] pt-[23.5cqh] pb-[26.5cqh]">
-          {/* Heading */}
-          <Reveal delay={0.05} className="text-center flex flex-col items-center">
-            <p className="text-[clamp(11px,2.9cqw,13px)] font-semibold tracking-wider text-[#B52B1E] leading-tight">
+        <div className="h-full w-full flex flex-col items-center justify-start gap-[clamp(16px,2.8cqh,24px)] text-center px-[12cqw] pt-[25cqh] pb-[22cqh]">
+          {/* Heading Block */}
+          <Reveal delay={0.06} className="flex flex-col items-center gap-[clamp(2px,0.35cqh,4px)]">
+            <p className="text-[clamp(10.5px,2.75cqw,12.5px)] font-semibold tracking-[0.04em] text-[#9E7124] leading-tight">
               {copy.events.kicker}
             </p>
-            <h2 className="mt-[0.25cqh] text-[clamp(1.12rem,4.8cqw,1.4rem)] font-bold text-[#B52B1E] leading-tight">
+            <h2 className="text-[clamp(1.22rem,5.1cqw,1.52rem)] font-bold text-[#8E1A22] leading-tight">
               {copy.events.heading}
             </h2>
-            <GoldenBrushFlourish className="w-[clamp(72px,21cqw,100px)] h-auto mt-[0.25cqh]" />
-            <p className="mt-[0.35cqh] text-[clamp(11px,2.9cqw,13px)] text-[#6E4A35]">
+            <p className="text-[clamp(10.5px,2.75cqw,12.5px)] font-medium text-[#A47A33] leading-snug">
               {copy.events.lead}
             </p>
           </Reveal>
 
-          {/* 2 Tabs: Family | Schedule */}
-          <Reveal delay={0.14} className="w-full">
+          {/* 2 Pill Tabs: Family | Schedule */}
+          <Reveal delay={0.14} className="w-[86%]">
             <div
               role="tablist"
               aria-label={copy.events.heading}
-              className="w-full grid grid-cols-2 gap-[2.2cqw]"
+              className="w-full grid grid-cols-2 gap-[2cqw]"
             >
               {(
                 [
@@ -87,11 +82,10 @@ export const EventsSection: React.FC = () => {
                     aria-selected={isSelected}
                     aria-controls={`panel-${tab.id}`}
                     onClick={() => setSelectedTab(tab.id)}
-                    className={`min-h-[42px] h-[5.8cqh] max-h-[50px] flex items-center justify-center rounded-xl px-2 text-center text-[clamp(11.5px,3.1cqw,14px)] font-bold transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B52B1E] ${
-                      isSelected
-                        ? 'bg-[#B52B1E] text-[#FFFBF2] border-2 border-[#F0B543] shadow-sm'
-                        : 'bg-[#FFFBF2]/92 text-[#3B2114] border border-[#D98D1E]/60 hover:border-[#B52B1E]/60'
-                    }`}
+                    className={`rounded-full py-[clamp(6px,0.95cqh,9px)] px-2 text-center text-[clamp(10.5px,2.75cqw,12.5px)] font-semibold transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8E1A22] ${isSelected
+                      ? 'bg-[#8E1A22] text-[#FFFBF2] border border-[#E5A93B]/80 shadow-xs'
+                      : 'bg-[#FFFCF4]/82 text-[#5C3A1E] border border-[#D99B38]/60 hover:border-[#8E1A22]/50'
+                      }`}
                   >
                     {tab.label}
                   </button>
@@ -100,63 +94,68 @@ export const EventsSection: React.FC = () => {
             </div>
           </Reveal>
 
-          {/* Details Card */}
-          <Reveal delay={0.22} className="w-full">
+          {/* Details Card styled to match SaveTheDateSection ivory & fine gold frame */}
+          <Reveal
+            delay={0.2}
+            className="relative w-[86%] rounded-2xl bg-[#FFFCF4]/82 backdrop-blur-[1px] border border-[#D99B38]/65 ring-1 ring-inset ring-[#F3D38D]/50 px-[3.6cqw] pt-[2.2cqh] pb-[1.45cqh] shadow-[0_6px_22px_rgba(168,106,20,0.08)]"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-[5px] rounded-[12px] border border-[#E6B85C]/45"
+            />
+
             <div
               id={`panel-${selectedTab}`}
               role="tabpanel"
               aria-labelledby={`tab-${selectedTab}`}
-              className="relative w-full bg-[#FFFBF2]/92 ceremonial-dotted-frame rounded-xl px-[4cqw] py-[1.9cqh] shadow-[0_6px_18px_rgba(92,50,14,0.07)]"
+              className="relative z-10 w-full px-0.5 flex flex-col items-center"
             >
-              <CornerAlpona position="tl" className="absolute top-1 left-1 w-[4.2cqw] h-[4.2cqw] opacity-60" />
-              <CornerAlpona position="tr" className="absolute top-1 right-1 w-[4.2cqw] h-[4.2cqw] opacity-60" />
-              <CornerAlpona position="bl" className="absolute bottom-1 left-1 w-[4.2cqw] h-[4.2cqw] opacity-60" />
-              <CornerAlpona position="br" className="absolute bottom-1 right-1 w-[4.2cqw] h-[4.2cqw] opacity-60" />
+              <h3 className="font-serif text-[clamp(0.98rem,4cqw,1.18rem)] font-semibold text-[#8E1A22] pb-[0.55cqh] leading-none">
+                {activeHeading}
+              </h3>
 
-              <div className="relative z-10 px-0.5">
-                <div className="flex items-center justify-center gap-1.5 pb-[0.85cqh] border-b border-dashed border-[#D98D1E]/35">
-                  <LeafFlourish className="w-[clamp(12px,3.3cqw,16px)] h-auto shrink-0" />
-                  <h3 className="font-serif text-[clamp(11px,3cqw,13.5px)] font-bold text-[#B52B1E]">
-                    {activeHeading}
-                  </h3>
-                  <LeafFlourish flip className="w-[clamp(12px,3.3cqw,16px)] h-auto shrink-0" />
-                </div>
+              <div
+                aria-hidden="true"
+                className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#D99B38]/60 to-transparent"
+              />
 
-                <div className="mt-[0.55cqh]">
-                  {activeRows.map((row, index) => (
-                    <div key={row.id}>
-                      <div className="py-[0.8cqh] flex items-center gap-[2.2cqw]">
-                        <span className="w-[21cqw] shrink-0 text-right font-serif text-[clamp(11px,2.9cqw,13px)] font-bold text-[#B52B1E]">
-                          {row.label} :
-                        </span>
-                        <span
-                          aria-hidden="true"
-                          className="h-[1.8cqh] w-[1px] bg-[#D98D1E]/45 shrink-0"
-                        />
-                        <span className="flex-1 min-w-0 text-left text-[clamp(11.5px,3.05cqw,14px)] font-semibold text-[#3B2114] leading-snug">
-                          {row.value}
-                        </span>
-                      </div>
-                      {index < activeRows.length - 1 && (
-                        <div
-                          aria-hidden="true"
-                          className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#D98D1E]/38 to-transparent"
-                        />
-                      )}
+              <div className="w-full mt-[0.45cqh]">
+                {activeRows.map((row, index) => (
+                  <div key={row.id}>
+                    <div className="py-[0.95cqh] flex items-center gap-[2cqw]">
+                      <span className="w-[21cqw] shrink-0 text-right font-serif text-[clamp(10px,2.6cqw,12px)] font-bold text-[#9E7124]">
+                        {row.label} :
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="h-[1.7cqh] w-[1px] bg-[#D99B38]/45 shrink-0"
+                      />
+                      <span className="flex-1 min-w-0 text-left text-[clamp(10.5px,2.75cqw,12.5px)] font-semibold text-[#5C3A1E] leading-snug">
+                        {row.value}
+                      </span>
                     </div>
-                  ))}
-                </div>
+                    {index < activeRows.length - 1 && (
+                      <div
+                        aria-hidden="true"
+                        className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#D99B38]/38 to-transparent"
+                      />
+                    )}
+                  </div>
+                ))}
               </div>
             </div>
           </Reveal>
 
-          {/* Add to Calendar Button */}
-          <Reveal delay={0.28} className="flex justify-center">
-            <ScallopedActionButton
+          {/* Minimal Add to Calendar Pill matching SaveTheDateSection */}
+          <Reveal delay={0.28}>
+            <button
+              type="button"
               onClick={downloadCeremonyIcs}
-              label={copy.utility.saveDate}
-              icon={<Calendar className="w-[clamp(12px,3cqw,14px)] h-[clamp(12px,3cqw,14px)]" aria-hidden="true" />}
-            />
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#8E1A22] hover:bg-[#73141B] text-[#FFFBF2] border border-[#E5A93B]/80 px-[clamp(16px,4.6cqw,24px)] py-[clamp(6px,0.9cqh,8px)] text-[clamp(10.5px,2.8cqw,12.5px)] font-semibold tracking-wide shadow-sm transition-colors cursor-pointer"
+            >
+              <Calendar className="w-[clamp(11px,3cqw,13.5px)] h-[clamp(11px,3cqw,13.5px)] text-[#F7CE78]" aria-hidden="true" />
+              <span>{copy.utility.saveDate}</span>
+            </button>
           </Reveal>
         </div>
       </div>
