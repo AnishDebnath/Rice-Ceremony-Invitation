@@ -5,7 +5,6 @@ import {
   GoldenBrushFlourish,
   LotusDivider,
   RiceBowlCrest,
-  ScallopedActionButton,
 } from './CardOrnaments';
 import { Watermark } from './watermark';
 import { Reveal } from './Reveal';
@@ -69,11 +68,14 @@ export const FooterSection: React.FC = () => {
           <Reveal delay={0.22} className="w-full flex flex-col items-center gap-[1.4cqh]">
             <LotusDivider className="w-full max-w-[54cqw]" />
 
-            <ScallopedActionButton
+            <button
+              type="button"
               onClick={handleBackToTop}
-              label={copy.backToTop}
-              icon={<ChevronUp className="w-[clamp(12px,3cqw,14px)] h-[clamp(12px,3cqw,14px)]" aria-hidden="true" />}
-            />
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#8E1A22] hover:bg-[#73141B] text-[#FFFBF2] border border-[#E5A93B]/80 px-[clamp(16px,4.6cqw,24px)] py-[clamp(6px,0.9cqh,8px)] text-[clamp(10.5px,2.8cqw,12.5px)] font-semibold tracking-wide shadow-sm transition-colors cursor-pointer"
+            >
+              <ChevronUp className="w-[clamp(11px,3cqw,13.5px)] h-[clamp(11px,3cqw,13.5px)] text-[#F7CE78]" aria-hidden="true" />
+              <span>{copy.backToTop}</span>
+            </button>
           </Reveal>
 
           <Reveal delay={0.3} className="w-full">
